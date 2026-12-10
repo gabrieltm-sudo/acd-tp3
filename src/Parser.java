@@ -19,7 +19,7 @@ public class Parser{
     // Carrega do arquivo todas as palavras, passando por uma normalização (tirando espaços e deixando em minúsculas).
     // Após isso, embaralha as palavras para adicionar na TST
     
-    public static void carregarArq(Path caminhoArquivo, Trie trie) throws IOException{    
+    public static void carregarArq(Path caminhoArquivo, TST tst) throws IOException{    
         Set<String> palavrasUnicas = new HashSet<>();
 
         try(BufferedReader leitor = Files.newBufferedReader(caminhoArquivo, StandardCharsets.UTF_8)){    
@@ -37,7 +37,7 @@ public class Parser{
         Collections.shuffle(palavras, new Random(42)); // embaralha tudo
         
         for(String palavra : palavras){
-            trie.inserir(palavra);
+            tst.inserir(palavra);
         }
     }
 
