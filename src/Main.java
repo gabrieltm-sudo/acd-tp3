@@ -70,19 +70,24 @@ public class Main {
                 continue;
             }
 
-            System.out.println("\n===================================================");
+            System.out.println("\n===================================================\n");
             System.out.println("Sugestões:");
-            System.out.println("0- Manter \"" + entrada + "\"");
+            System.out.println("0. Manter \"" + entrada + "\"");
 
             for (int i = 0; i < sugestoes.size(); i++){
-                System.out.printf("%d- %s%n", i + 1, sugestoes.get(i));
+                System.out.printf("%d. %s%n", i + 1, sugestoes.get(i));
             }
+            System.out.println("-1. Descartar palavra");
 
             int op = lerOp(scan, sugestoes.size());
 
             if(op==0){
                 textoMontado.add(entrada);
-            }else{
+            }else if(op==-1){
+                System.out.println("Nenhuma sugestão selecionada.");
+                continue;
+            }
+                else{
                 String opEscolhida = aplicarCapitalizacao(entrada, sugestoes.get(op-1));
                 textoMontado.add(opEscolhida);
             }
@@ -103,14 +108,14 @@ public class Main {
                 scan.nextLine(); // limpa buffeer
             }else{
                 scan.nextLine();
-                op = -1;
+                op = -2;
             }
 
-            if(op<0 || op>maxOp){
+            if(op!=-1 && (op<0 || op>maxOp)){
                 System.out.println("Opção inválida! Por favor, selecione uma das opções disponíveis.");
             }
 
-        }while(op<0 || op>maxOp);
+        }while(op!=-1 && (op<0 || op>maxOp));
 
         return op;
     }
