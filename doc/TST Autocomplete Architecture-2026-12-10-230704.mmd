@@ -1,0 +1,59 @@
+---
+config:
+  theme: redux
+  look: handDrawn
+---
+classDiagram
+    class Main {
+        -int LIMITE_SUGESTOES
+        +main(String[] args) void
+        -lerOp(Scanner scan, int maxOp) int
+        -aplicarCapitalizacao(String entradaOG, String sugestao) String
+        -removePalavra(List~String~ texto) void
+        -limparTexto(List~String~ texto) void
+        -help() void
+    }
+
+    class Parser {
+        -Locale LOCALE_PT_BR
+        -Pattern PALAVRA_VALIDA
+        +carregarArq(Path caminhoArquivo, TST tst) void
+        +normalizacao(String texto) String
+    }
+
+    class TST {
+        -Locale PT_BR
+        -TSTNode raiz
+        -int totalPalavras
+        +inserir(String palavra) void
+        -inserir(TSTNode no, String palavra, int indice) TSTNode
+        +contem(String palavra) boolean
+        -buscarNo(TSTNode no, String palavra, int indice) TSTNode
+        +sugerir(String prefixo, int limite) List~String~
+        -coletarPalavras(TSTNode no, StringBuilder atual, List~String~ resultados, int limite) void
+        -normalizar(String texto) String
+        +getTotalPalavras() int
+    }
+
+    class TSTNode {
+        -char caractere
+        -boolean fimDePalavra
+        -TSTNode esquerda
+        -TSTNode meio
+        -TSTNode direita
+        +TSTNode(char caractere)
+        +getCaractere() char
+        +isFimDePalavra() boolean
+        +setFimDePalavra(boolean fimDePalavra) void
+        +getEsquerda() TSTNode
+        +setEsquerda(TSTNode esquerda) void
+        +getMeio() TSTNode
+        +setMeio(TSTNode meio) void
+        +getDireita() TSTNode
+        +setDireita(TSTNode direita) void
+    }
+
+    Main ..> Parser : usa para carregar arquivo e normalizar
+    Main --> TST : instancia e consulta sugestões
+    Parser ..> TST : popula palavras
+    TST *-- TSTNode : compõe raiz e nós
